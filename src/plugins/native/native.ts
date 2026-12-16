@@ -1,4 +1,5 @@
 import { createRef } from 'react'
+import type { NativeMethods } from 'react-native'
 
 import { SliderInstance, SliderPlugin } from '../../core/types'
 import { getProp } from '../../core/utils'
@@ -44,7 +45,7 @@ export default function Native<O>(
         slider.slidesProps.push(
           ...Array(diff)
             .fill(null)
-            .map(() => ({ ref: createRef() }))
+            .map(() => ({ ref: createRef<NativeMethods>() }))
         )
       } else {
         slider.slidesProps.splice(diff)
